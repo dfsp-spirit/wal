@@ -15,3 +15,5 @@ CHANGES
 appveyor\.yml
 ^appveyor\.yml$
 ^\.github$
+renovate.json
+
