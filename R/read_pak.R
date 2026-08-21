@@ -20,7 +20,7 @@ read.pak <- function(filepath) {
   endian = 'little';
   pak = list('header' = list('derived' = list()));
 
-  pak$header$id = readChar(fh, 4L, useBytes = TRUE);
+  pak$header$id = read.c.string(fh, 4L);
 
   if(pak$header$id != "PACK") {
     stop(sprintf("File '%s' not in Quake PACK format.\n", filepath));
@@ -36,7 +36,7 @@ read.pak <- function(filepath) {
   entry_offsets = rep(NA, pak$header$derived$num_files);
   entry_sizes = rep(NA, pak$header$derived$num_files);
   for(entry_idx in 1:pak$header$derived$num_files) {
-    entry_file_names[[entry_idx]] = readChar(fh, 56, useBytes = TRUE);
+    entry_file_names[[entry_idx]] = read.c.string(fh, 56L);
     entry_offsets[[entry_idx]] = readBin(fh, integer(), n = 1L, size = 4L, endian = endian); # file data offset.
     entry_sizes[[entry_idx]] = readBin(fh, integer(), n = 1L, size = 4L, endian = endian); # file data size.
   }
@@ -62,7 +62,7 @@ pak.extract <- function(pak_filepath, outdir = getwd()) {
   }
   pak = read.pak(pak_filepath);
   if(nrow(pak$contents) > 0L) {
-    for(row_idx in 1:nrow(pak$contents)) {
+    for(row_idx in seq_len(nrow(pak$contents))) {
       out_filename_with_dir_part = pak$contents$name[row_idx]; # something like 'e1u1/metal2_2'.
 
       out_subdirs = file.path(outdir, dirname(out_filename_with_dir_part));

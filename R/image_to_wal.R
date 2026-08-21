@@ -150,8 +150,8 @@ half.image <- function(image_data, byrow = TRUE) {
   mip_data = rep(NA, ((ncol(image_data) / 2L) * (nrow(image_data) / 2L)));
 
   current_index = 1L;
-  for(row_idx in 1:nrow(image_data)) {
-    for(col_idx in 1:ncol(image_data)) {
+  for(row_idx in seq_len(nrow(image_data))) {
+    for(col_idx in seq_len(ncol(image_data))) {
       if(row_idx %% 2 == 0L) {
         if(col_idx %% 2 == 0L) {
           mip_data[current_index] = image_data[row_idx, col_idx];
@@ -197,7 +197,7 @@ closest.color.from.palette <- function(colors_rgb, fixed_palette_rgb) {
   colors_lab = grDevices::convertColor(colors_rgb, from="sRGB", to="Lab");
   fixed_palette_lab = grDevices::convertColor(fixed_palette_rgb, from="sRGB", to="Lab");
   result_indices = rep(NA, nrow(colors_rgb));
-  for(i in 1:nrow(colors_rgb)) {
+  for(i in seq_len(nrow(colors_rgb))) {
     result_indices[i] = which.min(spacesXYZ::DeltaE(colors_lab[i,], fixed_palette_lab));
   }
   return(result_indices);

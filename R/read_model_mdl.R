@@ -29,7 +29,7 @@ read.quake.mdl <- function(filepath, do_checks = FALSE) {
   mdl$header$id = readBin(fh, integer(), n = 1, size = int_size, endian = endian);
   mdl$header$version = readBin(fh, integer(), n = 1, size = int_size, endian = endian);
 
-  if(mdl$header$id != 1330660425L | mdl$header$version != 6L) {
+  if(mdl$header$id != 1330660425L || mdl$header$version != 6L) {
     stop(sprintf("File '%s' not in MDL format.\n", filepath));
   }
 
@@ -120,7 +120,7 @@ read.quake.mdl <- function(filepath, do_checks = FALSE) {
         this_frame$min_vertex = readBin(fh, integer(), n = 4, size = 1, signed = FALSE, endian = endian);
         # same for max vertex position.
         this_frame$max_vertex = readBin(fh, integer(), n = 4, size = 1, signed = FALSE, endian = endian);
-        this_frame$name = readChar(fh, 16L, useBytes = TRUE); # frame name.
+        this_frame$name = read.c.string(fh, 16L); # frame name.
 
         # the 4 values are: 1-3=packed position 255 (x,y,z), 4=index into normal list.
         this_frame$vertex_coords_raw = matrix(readBin(fh, integer(), n = (mdl$header$num_verts * 4L), size = 1, signed = FALSE, endian = endian), ncol = 4L, byrow = TRUE);
@@ -140,7 +140,7 @@ read.quake.mdl <- function(filepath, do_checks = FALSE) {
           this_simple_frame$min_vertex = readBin(fh, integer(), n = 4, size = 1, signed = FALSE, endian = endian);
           # same for max vertex position.
           this_simple_frame$max_vertex = readBin(fh, integer(), n = 4, size = 1, signed = FALSE, endian = endian);
-          this_simple_frame$name = readChar(fh, 16L, useBytes = TRUE); # frame name.
+          this_simple_frame$name = read.c.string(fh, 16L); # frame name.
           this_simple_frame$vertex_coords_raw = matrix(readBin(fh, integer(), n = (mdl$header$num_verts * 4L), size = 1, signed = FALSE, endian = endian), ncol = 4L, byrow = TRUE);
           this_simple_frame$vertex_coords = unpack.vertex.coords(this_simple_frame$vertex_coords_raw[,1:3], mdl$header);
           this_simple_frame$vertex_normals = lookup.q1.normals(this_simple_frame$vertex_coords_raw[,4]);
@@ -167,13 +167,13 @@ unpack.vertex.coords <- function(coords_packed, mdl_header) {
   if(ncol(coords_packed) != 3L) {
     stop("Parameter 'coords_packed' must be a matrix with 3 columns.");
   }
-  if(is.null(mdl_header$origin) | is.null(mdl_header$scale)) {
+  if(is.null(mdl_header$origin) || is.null(mdl_header$scale)) {
     stop("Parameter 'mdl_header' must have 'origin' and 'scale' entries.")
   }
 
   nc = ncol(coords_packed);
   coords_unpacked = matrix(rep(NA, (nc * nrow(coords_packed))), ncol = nc);
-  for(row_idx in 1:nrow(coords_packed)) {
+  for(row_idx in seq_len(nrow(coords_packed))) {
     coords_unpacked[row_idx,] = (coords_packed[row_idx,] * mdl_header$scale) + mdl_header$origin;
   }
   return(coords_unpacked);

@@ -31,11 +31,11 @@ read.wal <- function(filepath, hdr = TRUE, hdr_only = FALSE, apply_palette = wal
   wal = list();
   header = list();
 
-  header$tex_name = readChar(fh, 32L);
+  header$tex_name = read.c.string(fh, 32L);
   header$width = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   header$height = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   header$mip_level_offsets = readBin(fh, integer(), n = num_mip_maps, size = 4, endian = endian);
-  header$anim_name = readChar(fh, 32L);  # Next frame name in animation, if any. Empty string if none, which is the most common case.
+  header$anim_name = read.c.string(fh, 32L);  # Next frame name in animation, if any. Empty string if none, which is the most common case.
   header$flags = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   header$contents = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   header$value = readBin(fh, integer(), n = 1, size = 4, endian = endian);
@@ -44,7 +44,7 @@ read.wal <- function(filepath, hdr = TRUE, hdr_only = FALSE, apply_palette = wal
     return(header);
   }
 
-  if(header$width < 1L | header$height < 1L) {
+  if(header$width < 1L || header$height < 1L) {
     warning("File not in WAL format (or invalid zero-length image dimension).");
   }
 
@@ -173,7 +173,7 @@ check.palette <- function(pal) {
   if( ! all.equal(dim(pal), c(256, 3))) {
     stop("Palette must be a 256 x 3 matrix.");
   }
-  if(min(pal) < 0L | max(pal) > 255L) {
+  if(min(pal) < 0L || max(pal) > 255L) {
     stop("All palette values must be in range 0..255.")
   }
   if(max(pal) <= 1L) {
@@ -184,14 +184,14 @@ check.palette <- function(pal) {
 
 
 
-#' @title Plot an RGB array as an image using base R graphics.
+#' @title Render an RGB array as an image using base R graphics.
 #'
 #' @param img numeric array with dimension width x height x 3 (RGB channels), with color values in range 0..255.
 #'
 #' @param interpolate logical, whether to interpolate the image when drawing (default FALSE, for crisp pixels).
 #'
-#' @keywords internal
-plot.rgb.array <- function(img, interpolate = FALSE) {
+#' @noRd
+render.rgb.array <- function(img, interpolate = FALSE) {
   graphics::plot(c(0, 1), c(0, 1), type = "n", axes = FALSE, xlab = "", ylab = "", asp = 1);
   graphics::rasterImage(grDevices::as.raster(aperm(img / 255.0, c(2, 1, 3))), 0, 0, 1, 1, interpolate = interpolate);
 }
@@ -208,13 +208,13 @@ plot.rgb.array <- function(img, interpolate = FALSE) {
 #' @importFrom graphics plot
 plot.wal <- function(x, ...) {
   if(! is.null(x$image)) {
-    plot.rgb.array(x$image);
+    render.rgb.array(x$image);
   } else {
     warning("The wal instance contains no final image, using grayscale preview palette. Use 'plotwal.mipmap()' to set palette for viewing.");
     apply_palette = cbind(0L:255L, 0L:255L, 0L:255L);
     check.palette(apply_palette);
     img = apply.palette.to.rawdata(x$raw_data, apply_palette, x$header$width , x$header$height);
-    plot.rgb.array(img);
+    render.rgb.array(img);
   }
 }
 
@@ -236,7 +236,7 @@ plot.wal <- function(x, ...) {
 #'
 #' @export
 plotwal.mipmap <- function(wal, mip_level = 0L, apply_palette = wal::pal_q2()) {
-  if(mip_level < 0L | mip_level > 3L) {
+  if(mip_level < 0L || mip_level > 3L) {
     stop("Paramter 'mip_level' must be an integer in range 0..3.");
   }
 
@@ -250,7 +250,7 @@ plotwal.mipmap <- function(wal, mip_level = 0L, apply_palette = wal::pal_q2()) {
   }
   check.palette(apply_palette);
   img = apply.palette.to.rawdata(raw_data, apply_palette, img_width , img_height);
-  plot.rgb.array(img);
+  render.rgb.array(img);
 }
 
 
@@ -285,7 +285,7 @@ plotwal.rawdata <- function(raw_data, width, height, apply_palette = wal::pal_q2
     }
     check.palette(apply_palette);
     img = apply.palette.to.rawdata(raw_data, apply_palette, width , height);
-    plot.rgb.array(img);
+    render.rgb.array(img);
   } else {
     stop(sprintf("Image raw_data too small (%d) for given width %d and height %d, expected at least %d.\n", length(raw_data), width, height, img_size));
   }

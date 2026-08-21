@@ -1,8 +1,25 @@
-* v0.1.1
+wal Changelog
+--------------
+
+
+v0.2.0 (Current WIP)
+-----------------------
+
+ - remove the 'imager' dependency (only used for plotting WAL previews); plotting now uses base R graphics (rasterImage/as.raster) via a new internal helper
+ - add internal helper read.c.string() to read fixed-size, NUL-padded C strings from binary files without warnings; use it in all readers (WAL, WAD, PAK, MDL, MD2), removing 'truncating string with embedded nuls' warnings
+ - add regression tests for plotting (tests/testthat/test-plot.R) and for reading fixed-size strings (tests/testthat/test-read_helpers.R)
+ - clean up code style in the readers (use '||' instead of '|' in conditionals, use seq_len() instead of 1:nrow()/1:ncol() in loops)
+
+
+v0.1.1
+------
+
 - fix a minor docstring issue (I received threat of package removal emails from CRAN)
 
 
-* v0.1.0 (aka 54c966e)
+v0.1.0 (aka 54c966e)
+--------------------
+
  - add read support for WAD archives and option to extract the contents
  - add read support for PAK archives and option to extract the contents
  - add supprot for reading Quake I models (MDL format) and exporting frames to MD3
@@ -11,5 +28,7 @@
 
 
 
-* v0.0.1 -- Initial Release
+v0.0.1 -- Initial Release
+--------------------------
+
  - read, write and export support for WAL textures

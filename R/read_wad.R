@@ -23,7 +23,7 @@ read.wad <- function(filepath) {
 
   wad = list('header' = list());
 
-  wad$header$magic = readChar(fh, 4L);
+  wad$header$magic = read.c.string(fh, 4L);
 
   if(wad$header$magic != "WAD2") {
     stop("Not a supported WAD file: file magic mismatch.");
@@ -49,7 +49,7 @@ read.wad <- function(filepath) {
     wadentry_type = c(wadentry_type, readBin(fh, integer(), n = 1, size = 1, signed = FALSE, endian = endian));
     wadentry_compression = c(wadentry_compression, readBin(fh, integer(), n = 1, size = 1, signed = FALSE, endian = endian));
     wadentry_dummy = c(wadentry_dummy, readBin(fh, integer(), n = 1, size = 2, signed = FALSE, endian = endian));
-    wadentry_dir_name = c(wadentry_dir_name, readChar(fh, 16L));
+    wadentry_dir_name = c(wadentry_dir_name, read.c.string(fh, 16L));
   }
 
   wadentry_type_string = get.wadentry.type.strings(wadentry_type);
@@ -194,7 +194,7 @@ wad.contents <- function(wad) {
 wad.extract <- function(wad_filepath, outdir = getwd(), file_ext_mapping = wad_dir.fileext.mapping()) {
   wad = read.wad(wad_filepath);
   if(nrow(wad$contents) > 0L) {
-    for(row_idx in 1:nrow(wad$contents)) {
+    for(row_idx in seq_len(nrow(wad$contents))) {
       out_filename_cleaned = wad.texname.clean(wad$contents$dir_name[row_idx]);
 
       file_ext = file_ext_mapping$default;
@@ -251,12 +251,12 @@ read.quake1miptex <- function(filepath, at_offset = 0L) {
 
   num_mip_levels = 4L;
 
-  qtex$header$name = readChar(fh, 16L);
+  qtex$header$name = read.c.string(fh, 16L);
   qtex$header$width = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   qtex$header$height = readBin(fh, integer(), n = 1, size = 4, endian = endian);
   qtex$header$mip_level_offsets = readBin(fh, integer(), n = num_mip_levels, size = 4, endian = endian);
 
-  if(qtex$header$width <= 0L | qtex$header$height <= 0L) {
+  if(qtex$header$width <= 0L || qtex$header$height <= 0L) {
     stop("Invalid mipmap texture image dimensions");
   }
 

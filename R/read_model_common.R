@@ -5,7 +5,7 @@
 #'
 #' @export
 is.quakemodel <- function(x) {
-  return(inherits(x, 'quakemodel_mdl') | inherits(x, 'quakemodel_md2'));
+  return(inherits(x, 'quakemodel_mdl') || inherits(x, 'quakemodel_md2'));
 }
 
 

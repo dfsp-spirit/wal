@@ -135,7 +135,7 @@ testthat::test_that("The base R raster recipe produces correct colors and orient
 })
 
 
-testthat::test_that("plot.rgb.array renders a solid color image to a device correctly (integration).", {
+testthat::test_that("render.rgb.array renders a solid color image to a device correctly (integration).", {
   # A solid red image; any point inside the plotted image must be red.
   img = array(0L, c(8, 8, 3));
   img[,,1] = 255L;
@@ -145,7 +145,7 @@ testthat::test_that("plot.rgb.array renders a solid color image to a device corr
   pngf = tempfile(fileext = ".png");
   grDevices::png(pngf, width = 200, height = 200, units = "px", res = 1);
   on.exit(if(grDevices::dev.cur() > 1L) grDevices::dev.off());
-  wal:::plot.rgb.array(img);
+  wal:::render.rgb.array(img);
   grDevices::dev.off();
 
   p = png::readPNG(pngf); # dims: height x width x channels
