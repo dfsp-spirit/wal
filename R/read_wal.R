@@ -184,6 +184,20 @@ check.palette <- function(pal) {
 
 
 
+#' @title Plot an RGB array as an image using base R graphics.
+#'
+#' @param img numeric array with dimension width x height x 3 (RGB channels), with color values in range 0..255.
+#'
+#' @param interpolate logical, whether to interpolate the image when drawing (default FALSE, for crisp pixels).
+#'
+#' @keywords internal
+plot.rgb.array <- function(img, interpolate = FALSE) {
+  graphics::plot(c(0, 1), c(0, 1), type = "n", axes = FALSE, xlab = "", ylab = "", asp = 1);
+  graphics::rasterImage(grDevices::as.raster(aperm(img / 255.0, c(2, 1, 3))), 0, 0, 1, 1, interpolate = interpolate);
+}
+
+
+
 #' @title S3 plot function for wal image.
 #'
 #' @param x a wal instance.
@@ -193,18 +207,14 @@ check.palette <- function(pal) {
 #' @export
 #' @importFrom graphics plot
 plot.wal <- function(x, ...) {
-  if(requireNamespace('imager', quietly = TRUE)) {
-    if(! is.null(x$image)) {
-      graphics::plot(imager::as.cimg(array(x$image, dim=c(x$header$width, x$header$height, 1, 3))));
-    } else {
-      warning("The wal instance contains no final image, using grayscale preview palette. Use 'plotwal.mipmap()' to set palette for viewing.");
-      apply_palette = cbind(0L:255L, 0L:255L, 0L:255L);
-      check.palette(apply_palette);
-      img = apply.palette.to.rawdata(x$raw_data, apply_palette, x$header$width , x$header$height);
-      graphics::plot(imager::as.cimg(array(img, dim=c(x$header$width, x$header$height, 1, 3))));
-    }
+  if(! is.null(x$image)) {
+    plot.rgb.array(x$image);
   } else {
-    stop("The 'imager' package must be installed to plot PCX images.");
+    warning("The wal instance contains no final image, using grayscale preview palette. Use 'plotwal.mipmap()' to set palette for viewing.");
+    apply_palette = cbind(0L:255L, 0L:255L, 0L:255L);
+    check.palette(apply_palette);
+    img = apply.palette.to.rawdata(x$raw_data, apply_palette, x$header$width , x$header$height);
+    plot.rgb.array(img);
   }
 }
 
@@ -240,7 +250,7 @@ plotwal.mipmap <- function(wal, mip_level = 0L, apply_palette = wal::pal_q2()) {
   }
   check.palette(apply_palette);
   img = apply.palette.to.rawdata(raw_data, apply_palette, img_width , img_height);
-  graphics::plot(imager::as.cimg(array(img, dim=c(img_width, img_height, 1, 3))));
+  plot.rgb.array(img);
 }
 
 
@@ -275,7 +285,7 @@ plotwal.rawdata <- function(raw_data, width, height, apply_palette = wal::pal_q2
     }
     check.palette(apply_palette);
     img = apply.palette.to.rawdata(raw_data, apply_palette, width , height);
-    graphics::plot(imager::as.cimg(array(img, dim=c(width, height, 1, 3))));
+    plot.rgb.array(img);
   } else {
     stop(sprintf("Image raw_data too small (%d) for given width %d and height %d, expected at least %d.\n", length(raw_data), width, height, img_size));
   }

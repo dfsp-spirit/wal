@@ -1,6 +1,10 @@
 # wal
 Tools to work with Quake game assets in [R](https://www.r-project.org/). Useful for messing with Quake and Quake II game textures. Can read, write, create and export bitmap images in WAL file format and related texture formats. Includes tools to extract WAD and PAK files. Can read Quake and Quake II models in MDL and MD2 formats and allows for exporting to standard mesh formats.
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/dfsp-spirit/wal/workflows/R-CMD-check/badge.svg)](https://github.com/dfsp-spirit/wal/actions)
+<!-- badges: end -->
+
 ![Vis](./vignettes/Bricks050_256_Color.jpg?raw=true "Example Game texture.")
 
 ## About
@@ -51,16 +55,16 @@ To install the development version (no complaints or bug reports, please):
 
     wal_file = "~/path/to/q2_pak0_extracted/textures/e1u2/basic1_7.wal";
     wal = wal::read.wal(wal_file);
-    
+
     plot(wal);  # S3 plot method for 'wal' instances, uses preview palette. Alternatively:
     wal::plotwal.mipmap(wal, mip_level = 1L, apply_palette = wal::pal_q2());  # Plot with full control.
 
 ### Exporting WAL textures to other formats
-    
+
     wal::wal.export.to.jpeg(wal, "~/mytex.jpg", palette = wal::pal_q1(), quality = 0.95);
     wal::wal.export.to.png(wal, "~/mytex.png");          # palette defaults to pal_q2().
-    
-    
+
+
 ### Convert a JPEG or PNG image to WAL format
 
     jpeg_file = "~/mytextures/bricks_256x256.jpg";
@@ -78,11 +82,13 @@ Documentation on the WAL format seems sparse. I did not find any official spec s
 
 ## Unit tests and CI
 
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/dfsp-spirit/wal/workflows/R-CMD-check/badge.svg)](https://github.com/dfsp-spirit/wal/actions)
+To run tests locally, just do the usual R dance:
 
-[![AppVeyor build status](https://ci.appveyor.com/api/projects/status/github/dfsp-spirit/wal?branch=master&svg=true)](https://ci.appveyor.com/project/dfsp-spirit/wal) AppVeyor CI under Windows
-[![R-CMD-check](https://github.com/dfsp-spirit/wal/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dfsp-spirit/wal/actions/workflows/R-CMD-check.yaml)
-<!-- badges: end -->
+
+```shell
+R CMD build .
+R CMD check wal_0.2.0.tar.gz      # or whatever version you build
+```
+
 
 
