@@ -82,6 +82,7 @@ Documentation on the WAL format seems sparse. I did not find any official spec s
 [![R-CMD-check](https://github.com/dfsp-spirit/wal/workflows/R-CMD-check/badge.svg)](https://github.com/dfsp-spirit/wal/actions)
 
 [![AppVeyor build status](https://ci.appveyor.com/api/projects/status/github/dfsp-spirit/wal?branch=master&svg=true)](https://ci.appveyor.com/project/dfsp-spirit/wal) AppVeyor CI under Windows
+[![R-CMD-check](https://github.com/dfsp-spirit/wal/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dfsp-spirit/wal/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 
