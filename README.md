@@ -90,5 +90,16 @@ R CMD build .
 R CMD check wal_0.2.0.tar.gz      # or whatever version you build
 ```
 
+## Related software
 
+This is a R package, not an application. If you are looking for ready-to-use command line applications that do similar this, you may want to have a look at:
+
+* https://github.com/bunder/qpakman
+* https://github.com/joshuaskelly/quake-cli-tools
+* https://github.com/themuffinator/PakFu
+
+
+## Author and License of wal
+
+Written by [Tim Schäfer](https://ts.rcmd.org), license is [GPLv3](./LICENSE_FULL).
 
