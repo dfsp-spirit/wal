@@ -72,7 +72,7 @@ pal_q2 <- function() {
                          255L, 211L, 167L, 127L, 83L, 39L, 31L, 23L, 15L, 7L, 0L, 0L,
                          0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 255L,
                          0L, 255L, 35L, 23L, 15L, 127L, 83L, 51L, 27L, 199L, 155L, 119L,
-                         87L, 83L), .Dim = c(256L, 3L));
+                         87L, 83L), dim = c(256L, 3L));
   return(q2pal);
 }
 

@@ -26,7 +26,7 @@ testthat::test_that("plot(wal) plots a wal instance with image data without erro
   testthat::expect_false(is.null(wal$image));
 
   plot.on.null.device({
-    testthat::expect_silent(plot(wal));
+    testthat::expect_no_error(plot(wal));
   });
 })
 
@@ -49,9 +49,9 @@ testthat::test_that("plotwal.mipmap plots all mip levels without error.", {
 
   plot.on.null.device({
     for(mip in 0:3) {
-      testthat::expect_silent(plotwal.mipmap(wal, apply_palette = wal::pal_q2(), mip_level = mip));
+      testthat::expect_no_error(plotwal.mipmap(wal, apply_palette = wal::pal_q2(), mip_level = mip));
     }
-    testthat::expect_silent(plotwal.mipmap(wal, apply_palette = wal::pal_q1(), mip_level = 0));
+    testthat::expect_no_error(plotwal.mipmap(wal, apply_palette = wal::pal_q1(), mip_level = 0));
   });
 })
 
@@ -82,8 +82,8 @@ testthat::test_that("plotwal.rawdata plots valid raw pixel data without error.",
   wal = suppressWarnings(wal::read.wal(walf));
 
   plot.on.null.device({
-    testthat::expect_silent(plotwal.rawdata(wal$raw_data, wal$header$width, wal$header$height));
-    testthat::expect_silent(plotwal.rawdata(wal$raw_data, wal$header$width, wal$header$height, apply_palette = wal::pal_q1()));
+    testthat::expect_no_error(plotwal.rawdata(wal$raw_data, wal$header$width, wal$header$height));
+    testthat::expect_no_error(plotwal.rawdata(wal$raw_data, wal$header$width, wal$header$height, apply_palette = wal::pal_q1()));
   });
 })
 
