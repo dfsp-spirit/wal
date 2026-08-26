@@ -98,6 +98,9 @@ This is a R package, not an application. If you are looking for ready-to-use com
 * https://github.com/joshuaskelly/quake-cli-tools
 * https://github.com/themuffinator/PakFu
 
+If you really wanted to do Quake stuff in R, you may also like:
+
+* https://github.com/dfsp-spirit/pcx
 
 ## Author and License of wal
 
